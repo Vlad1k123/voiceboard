@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 1. Подключение -->
+        <TextView style="@style/Section" android:layout_marginTop="0dp" android:text="1. Подключение" />
+
+        <TextView
+            android:id="@+id/setupStatus"
+            style="@style/Hint"
+            android:layout_marginBottom="8dp"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnMic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Разрешить микрофон" />
+
+        <Button
+            android:id="@+id/btnEnable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Включить клавиатуру в настройках" />
+
+        <Button
+            android:id="@+id/btnPick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Выбрать эту клавиатуру" />
+
+        <!-- 2. Распознавание -->
+        <TextView style="@style/Section" android:text="2. Распознавание речи" />
+
+        <RadioGroup
+            android:id="@+id/rgProvider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rbGroq"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Groq — быстро, есть бесплатный лимит" />
+
+            <RadioButton
+                android:id="@+id/rbOpenAI"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="OpenAI — платно, копейки за минуту" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/keyHint"
+            style="@style/Hint"
+            android:layout_marginTop="8dp" />
+
+        <EditText
+            android:id="@+id/sttKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ключ API"
+            android:inputType="textVisiblePassword|textNoSuggestions"
+            android:singleLine="true" />
+
+        <TextView style="@style/Hint" android:layout_marginTop="8dp" android:text="Язык речи" />
+
+        <Spinner
+            android:id="@+id/language"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView style="@style/Hint" android:layout_marginTop="8dp" android:text="Модель (можно не трогать)" />
+
+        <EditText
+            android:id="@+id/model"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textNoSuggestions"
+            android:singleLine="true" />
+
+        <TextView style="@style/Hint" android:text="Адрес API (можно не трогать)" />
+
+        <EditText
+            android:id="@+id/baseUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <!-- 3. Claude -->
+        <TextView style="@style/Section" android:text="3. Вычитка через Claude (по желанию)" />
+
+        <Switch
+            android:id="@+id/swPolish"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Исправлять ошибки и расставлять запятые по смыслу" />
+
+        <TextView
+            style="@style/Hint"
+            android:layout_marginTop="6dp"
+            android:text="После распознавания текст прочитает Claude: исправит неверно расслышанные слова и поставит знаки препинания. Добавляет около секунды. Ключ: console.anthropic.com → API Keys." />
+
+        <EditText
+            android:id="@+id/claudeKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ключ Claude API (sk-ant-…)"
+            android:inputType="textVisiblePassword|textNoSuggestions"
+            android:singleLine="true" />
+
+        <TextView style="@style/Hint" android:layout_marginTop="8dp" android:text="Модель Claude (можно не трогать)" />
+
+        <EditText
+            android:id="@+id/claudeModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textNoSuggestions"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Сохранить" />
+
+        <!-- 4. Проверка -->
+        <TextView style="@style/Section" android:text="4. Проверка" />
+
+        <EditText
+            android:id="@+id/test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:hint="Нажмите сюда, выберите голосовую клавиатуру (🌐 или значок клавиатуры внизу экрана) и скажите что-нибудь"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minLines="4" />
+    </LinearLayout>
+</ScrollView>

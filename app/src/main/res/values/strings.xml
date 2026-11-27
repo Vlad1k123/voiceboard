@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Голосовая клавиатура</string>
+    <string name="subtype_label">Голосовой ввод</string>
+
+    <string name="hint_idle">Нажмите на микрофон и говорите</string>
+    <string name="hint_recording">Говорите… Нажмите ещё раз, чтобы закончить. Долгое нажатие — отмена</string>
+    <string name="hint_transcribing">Распознаю…</string>
+    <string name="hint_polishing">Расставляю запятые и исправляю ошибки…</string>
+    <string name="hint_done">Готово. Можно говорить дальше</string>
+    <string name="hint_nothing">Ничего не расслышал, попробуйте ещё раз</string>
+    <string name="hint_too_short">Слишком коротко, попробуйте ещё раз</string>
+    <string name="hint_cancelled">Запись отменена</string>
+    <string name="hint_no_mic">Нет доступа к микрофону — разрешите его в настройках</string>
+    <string name="hint_no_key">Укажите ключ API в настройках клавиатуры</string>
+    <string name="hint_polish_failed">Вставлено без вычитки (Claude не ответил): %1$s</string>
+    <string name="hint_error">Ошибка: %1$s</string>
+    <string name="hint_mic_error">Не удалось включить микрофон: %1$s</string>
+
+    <string name="cd_mic">Микрофон</string>
+    <string name="cd_backspace">Стереть</string>
+</resources>

@@ -1,0 +1,16 @@
+workflows:
+  voiceboard:
+    name: VoiceBoard APK
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      java: 17
+    scripts:
+      - name: Android SDK location
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+      - name: Build APK
+        script: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+    artifacts:
+      - app/build/outputs/apk/release/*.apk
